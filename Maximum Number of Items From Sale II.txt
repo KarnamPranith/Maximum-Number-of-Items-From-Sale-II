@@ -1,0 +1,43 @@
+class Solution:
+    def maximumSaleItems(self, items: List[List[int]], budget: int) -> int:
+
+        n = len(items)
+
+        # Step 1: Count factors
+        freq = [0] * (n + 1)
+
+        min_price = float('inf')
+        max_factor = 0
+
+        for factor, price in items:
+            freq[factor] += 1
+            min_price = min(min_price, price)
+            max_factor = max(max_factor, factor)
+
+        # Step 2: Calculate free item gains
+        gain = [0] * (max_factor + 1)
+
+        for i in ra…items.sort(key=lambda x: x[1])
+
+        ans = 0
+
+        # Step 4: Buy items that give 2 copies
+        for factor, price in items:
+
+            if price >= 2 * min_price:
+                break
+
+            if gain[factor] <= 0:
+                continue
+
+            count = min(gain[factor], budget // price)
+
+            ans += count * 2
+            budget -= count * price
+
+        # Step 5: Spend remaining budget on cheapest items
+        ans += budget // min_price
+
+        return ans
+
+        
